@@ -105,6 +105,12 @@ src/
 - loguru, pyyaml, tiktoken, click
 - Optional: openai (for real embeddings), chromadb (for persistent vector store), langgraph/langchain (for LLM agent mode)
 
+## Documentation
+
+- [Architecture Overview](docs/architecture.md) — system layers, data flow, design decisions
+- [Project Statistics](docs/project_stats.md) — code scale, test coverage, milestone completion
+- [Demo Samples](docs/demo_samples.md) — 7 end-to-end usage examples with output
+
 ## License
 
 MIT
