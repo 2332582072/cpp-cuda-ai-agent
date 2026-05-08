@@ -1,0 +1,50 @@
+project:
+  name: cpp_cuda_ai_agent
+  version: "0.1.0"
+
+paths:
+  data_dir: data
+  indexes_dir: data/indexes
+  logs_dir: data/logs
+
+embedding:
+  provider: openai           # openai | sentence-transformers | mock
+  model: text-embedding-3-small
+  batch_size: 32
+  dimension: 1536
+  # For local models, uncomment and set:
+  # provider: sentence-transformers
+  # model: BAAI/bge-small-zh-v1.5   # Chinese-friendly local embedding
+  # dimension: 512
+
+vector_store:
+  type: chroma               # chroma | faiss
+  collection_name: cpp_cuda_code
+  persist_directory: data/indexes
+
+retriever:
+  top_k: 5
+  score_threshold: 0.3
+
+llm:
+  provider: openai
+  model: gpt-4o
+  temperature: 0.1
+  max_tokens: 2048
+
+build:
+  timeout: 60
+  allowed_commands:
+    - cmake
+    - make
+    - ninja
+    - gcc
+    - g++
+    - nvcc
+    - python
+
+logging:
+  level: INFO
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {name}:{function}:{line} | {message}"
+  rotation: "10 MB"
+  retention: "7 days"
